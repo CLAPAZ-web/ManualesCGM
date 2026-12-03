@@ -97,7 +97,7 @@ Logo CGM&A en blanco con "&" gris, incrustado en base64 (original: _plantilla/lo
 ## Manuales cargados desde PDF
 - BTG PACTUAL (original en cobranza/tardia/btgpactual/): 1.3, 1.4, 1.5 en CONTENIDO; 1.1 y 1.2 en el db (colecciones `quien` y `productos`).
   1.6 Tablas: calculadora `HERRAMIENTAS.tablaBTG` (de US_TABLA_CONVENIO_HSBC.xlsx): monto según módulo × coeficiente por tramo
-  (hasta 240 días 1,138952 · 241-720 1,22399 · +720 1,322751) y tabla de cuotas 3 a 36 con la T.E.A. que se ingresa (la indica el módulo del banco; mensual = (1+TEA)^(1/12)-1).
+  (hasta 240 días 1,138952 · 241-720 1,22399 · +720 1,322751) y tabla de cuotas 3 a 36 con la T.E.A. que se ingresa (la indica el módulo; como la planilla del banco: mensual = TEA/12 × 1,22 + 0,504 %/12; 56.948 en 12 cuotas a 9 → 5.046,02).
   Las herramientas se insertan en CONTENIDO con `<div data-herramienta="nombre"></div>`.
 
 ## Pendientes

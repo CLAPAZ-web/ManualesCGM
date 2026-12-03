@@ -616,7 +616,8 @@ const HERRAMIENTAS={
     const TRAMOS=[["hasta240","Hasta 240 días","10% + IVA",1.138952],["241a720","241 a 720 días","15% + IVA",1.22399],["mas720","Más de 720 días","20% + IVA",1.322751]];
     const PLAZOS=[3,6,9,12,15,18,21,24,27,30,33,36];
     const num=s=>parseFloat(String(s||"").trim().replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));
-    /* T.E.A. → tasa mensual equivalente: (1+TEA)^(1/12)-1 */
+    /* Igual que la planilla del banco: tasa mensual = T.E.A./12 × (1 + IVA 22 %) + seguro anual 0,504 %/12 */
+    const IVA=0.22, SEGURO=0.00504;
     const cuota=(m,n,r)=>r>0?m*r/(1-Math.pow(1+r,-n)):m/n;
     const fmt=n=>"$ "+Math.round(n).toLocaleString("es-UY");
     box.innerHTML=`<div class="herr">
@@ -636,12 +637,12 @@ const HERRAMIENTAS={
         </div>
         <div class="tabla-refi"><table><thead><tr><th>Cuotas</th><th>Valor de la cuota</th><th>Total a pagar</th></tr></thead><tbody id="hTabla"></tbody></table></div>
       </div>
-      <p class="nota">La cuota se calcula con la T.E.A. ingresada (tasa mensual equivalente, cuotas fijas). Es de referencia: al ingresar el convenio en el sistema del banco puede haber pequeñas diferencias.</p>
+      <p class="nota">Misma fórmula que la planilla del banco (Términos y Condiciones): T.E.A. del módulo + IVA 22 % sobre los intereses + seguro anual 0,504 %, cuotas fijas. Es de referencia: al ingresar el convenio en el sistema del banco puede haber pequeñas diferencias.</p>
     </div>`;
     const calc=()=>{
       const m=num($("hMonto").value), tea=num($("hTea").value);
-      const r=tea>=0?Math.pow(1+tea/100,1/12)-1:NaN;
-      $("hMensual").textContent=tea>=0?"Tasa mensual equivalente: "+(r*100).toLocaleString("es-UY",{maximumFractionDigits:3})+" %":"";
+      const r=tea>=0?tea/100*(1+IVA)/12+SEGURO/12:NaN;
+      $("hMensual").textContent=tea>=0?"Tasa mensual con IVA y seguro: "+(r*100).toLocaleString("es-UY",{maximumFractionDigits:3})+" %":"";
       const t=TRAMOS.find(x=>x[0]===$("hTramo").value);
       $("hCoef").textContent="Coeficiente "+t[3].toLocaleString("es-UY",{maximumFractionDigits:6});
       if(!(m>0)){ $("hCobrar").textContent="—"; $("hTabla").innerHTML=`<tr><td colspan="3" style="text-align:left;color:var(--suave)">Ingresá el monto según módulo para ver la tabla.</td></tr>`; return; }
