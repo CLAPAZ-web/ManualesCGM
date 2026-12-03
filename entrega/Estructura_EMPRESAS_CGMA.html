@@ -191,7 +191,22 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;padding-bottom:30px
   <p class="lead">En lugar de texto, la sección muestra un formulario. Cada cambio se guarda automáticamente.</p>
   <div class="tabla"><table><tr><th>Campo</th><th>Tipo</th><th>Opciones</th></tr><tr><td>Tipo de asignación</td><td>Desplegable (una opción)</td><td>Stock · Actualización · Stock y actualización · Sólo ingreso · Stock e ingreso</td></tr><tr><td>Frecuencia de envío</td><td>Desplegable (una opción)</td><td>Diaria · Semanal · Quincenal · Mensual</td></tr><tr><td>Canal de envío</td><td>Desplegable (una opción)</td><td>MAIL · FTP · API · CONNECT · WEB SERVICES</td></tr><tr><td>¿Se recibe actualización?</td><td>Desplegable (una opción)</td><td>Sí · No</td></tr><tr><td>Frecuencia envío actualización</td><td>Desplegable (una opción)</td><td>Nunca · Diaria · Semanal · Quincenal</td></tr>
     <tr><td>Reportería</td><td>Lista libre</td><td>El usuario escribe el nombre de un reporte y lo agrega; cada reporte se puede quitar. Sin duplicados.</td></tr></table></div>
-  <h3>6.8 Guardado y permisos</h3>
+  <h3>6.8 Contenido con formato por empresa</h3>
+  <p class="lead">Las secciones que no son formulario (1.3 Montos a cobrar, 1.4 Pautas de gestión, 1.5 Medios de pago, 1.6 Tablas, 5.1 Comisiones, 5.2 Contrato) muestran un texto con formato propio de cada empresa: subtítulos, listas, negritas y tablas. Hoy lo carga el equipo del proyecto; en el sistema nuevo conviene un editor de texto enriquecido por empresa y sección.</p>
+  <p class="notas">Ejemplo cargado: BTG PACTUAL (1.3, 1.4, 1.5, 1.6 y 5.1). El texto completo está en el archivo de datos adicionales.</p>
+  <h3>6.9 Herramienta: calculadora de monto a cobrar y tabla de refinanciación</h3>
+  <p class="lead">Dentro del contenido de una sección se puede insertar una herramienta interactiva. La primera es la de BTG PACTUAL (sección 1.6 Tablas), armada a partir de la planilla del banco. No guarda datos: solo calcula.</p>
+  <div class="tabla"><table><tr><th>Paso</th><th>Datos que se ingresan</th><th>Resultado</th></tr>
+    <tr><td><b>1 · Monto a cobrar</b></td><td>Monto según módulo del banco · Días de atraso (desplegable: hasta 240 días / 241 a 720 / más de 720)</td><td>Monto a cobrar = monto × coeficiente del tramo (redondeado al entero). Se muestra el coeficiente usado.</td></tr>
+    <tr><td><b>2 · Tabla de refinanciación</b></td><td>T.E.A. según módulo (%)</td><td>Tabla de 3, 6, 9… 36 cuotas con valor de la cuota y total a pagar, sobre el monto a cobrar. Se muestra la tasa mensual con IVA y seguro.</td></tr></table></div>
+  <ul class="notas">
+    <li><b>Coeficientes</b> (comisión CGM incluida): hasta 240 días 1,138952 (10 % + IVA) · 241 a 720 días 1,22399 (15 % + IVA) · más de 720 días 1,322751 (20 % + IVA).</li>
+    <li><b>Tasa mensual</b> = T.E.A. ÷ 12 × (1 + IVA 22 %) + seguro anual 0,504 % ÷ 12 (igual que la planilla "Términos y Condiciones" del banco).</li>
+    <li><b>Cuota</b> = monto × tasa ÷ (1 − (1 + tasa)<sup>−cuotas</sup>); con tasa 0, monto ÷ cuotas.</li>
+    <li><b>Casos de control:</b> $ 40.000 hasta 240 días → $ 45.558 · $ 50.000 de 241 a 720 → $ 61.200 · $ 46.384 más de 720 → $ 61.354 · $ 56.948 en 12 cuotas con T.E.A. 9 → cuota $ 5.046,02.</li>
+    <li>Mientras falte un dato, la tabla muestra un aviso ("Ingresá la T.E.A. que indica el módulo para ver la tabla."). Acepta números con punto de miles y coma decimal.</li>
+  </ul>
+  <h3>6.10 Guardado y permisos</h3>
   <ul class="notas">
     <li>Los datos de todos los formularios se guardan <b>por empresa</b> y son <b>compartidos</b>: lo que carga una persona lo ven todas.</li>
     <li>Pueden ver los datos quienes tengan acceso al portal; pueden editarlos quienes tengan permiso de edición. Si no hay permiso, se informa "No tenés permiso para editar estos datos".</li>
@@ -214,7 +229,8 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;padding-bottom:30px
     <tr><td><b>Notas</b></td><td>documento, operacion (texto libre)</td><td>1 por Empresa</td></tr>
     <tr><td><b>Pautas de asignación</b></td><td>tipo, frecuencia, canal, recibeAct, frecuenciaAct, reportería (lista)</td><td>1 por Empresa</td></tr>
     <tr><td><b>Sección (plantilla)</b></td><td>número, grupo, título, bajada, tipo (texto o formulario), próximamente</td><td>Común a todas las Empresas</td></tr>
-    <tr><td><b>Contenido</b></td><td>empresa, número de sección, texto con formato</td><td>Empresa × Sección</td></tr>
+    <tr><td><b>Contenido</b></td><td>empresa, número de sección, texto con formato (puede incluir una herramienta)</td><td>Empresa × Sección</td></tr>
+    <tr><td><b>Herramienta</b></td><td>nombre, parámetros (tramos con coeficiente, IVA, seguro, plazos)</td><td>Se inserta en el Contenido de una sección</td></tr>
     <tr><td><b>Tema</b></td><td>cabecera, fondo, tarjeta, tarjeta2, línea, texto, suave, tenue, acento, activo, hover, subrayado, esquema claro/oscuro</td><td>0 o 1 por Empresa</td></tr>
   </table></div>
 </section>
@@ -252,7 +268,7 @@ footer{color:var(--suave);font-size:.85rem;text-align:center;padding-bottom:30px
   <ul class="notas">
     <li>Listado de empresas de las unidades <b>MT</b>, <b>AGUERREBERE</b> y <b>PERÚ</b>.</li>
     <li>Logos y colores de las empresas de TARDÍA que faltan (13 de 19) y de Cesiones.</li>
-    <li>Contenido de las secciones (empezando por Mercurius, a partir de su manual original) y fichas del equipo de cada empresa.</li>
+    <li>Contenido de las secciones de cada empresa (BTG PACTUAL ya cargada desde su manual en PDF; sigue Mercurius y el resto) y fichas del equipo.</li>
     <li>Definir los ítems de <b>4 · Pautas administrativas</b>.</li>
     <li>Áreas <b>Ventas</b> y <b>Otros</b>.</li>
   </ul>
