@@ -86,7 +86,13 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,2.75rem
 .seccion h2{font-family:var(--display);font-weight:700;font-size:2rem;margin:6px 0 12px;line-height:1.15}
 .seccion .bajada{color:var(--suave);font-size:1.05rem;margin:0 0 22px;max-width:65ch}
 .pendiente{border:1px dashed var(--linea);border-radius:10px;padding:16px 18px;color:var(--suave)}
-.cuerpo{max-width:68ch}
+.cuerpo{max-width:68ch;line-height:1.6}
+.cuerpo h3{font-family:var(--display);font-size:1.2rem;margin:26px 0 8px;color:var(--oro)}
+.cuerpo h3:first-child{margin-top:0}
+.cuerpo ul{margin:0 0 14px;padding-left:22px}
+.cuerpo li{margin:6px 0}
+.cuerpo li ul{margin:6px 0 0}
+.cuerpo .aviso-sec{border-left:3px solid var(--oro);background:var(--tarjeta2);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
 .asig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:720px}
 .asig .campo{display:flex;flex-direction:column;gap:6px}
 .asig .campo.ancho{grid-column:1/-1}
@@ -250,6 +256,27 @@ const PLANTILLA = [
 const CONTENIDO = {
   mercurius:{},
   fabraler:{},
+  btgpactual:{
+    "1.3":`<h3>Castigados (más de 720 días de atraso)</h3>
+<ul><li><b>Mínima / Máxima:</b> cancela o refinancia.</li>
+<li>Las refinanciaciones se pueden hacer hasta en <b>36 cuotas</b> (calculadora).</li>
+<li><b>Promo 20 cuotas:</b> pagando en fecha, se exoneran las últimas 5 cuotas.</li></ul>
+<h3>Vigentes (no castigados), entre 120 y 180 días de atraso</h3>
+<ul><li>Los montos de la deuda se ven en el <b>Módulo del banco</b>:
+  <ul><li>Tanto el importe para quedar al día (cuando el cliente tiene ese saldo) como el importe para cancelar (clientes sin cuotas futuras a vencer) se toman directamente del módulo.</li>
+  <li>A ese importe hay que sumarle la <b>comisión de CGM</b>.</li></ul></li>
+<li>No se refinancian los saldos, salvo casos particulares en que la empresa solicite alguna refinanciación.</li>
+<li>Se toman <b>pagos a cuenta</b>, aclarándole al cliente que no congelan los intereses y que la deuda sigue aumentando.</li>
+<li>Cualquier acuerdo con el cliente se debe <b>registrar en el módulo</b>.</li></ul>`,
+    "1.4":`<h3>Pautas de presentación</h3>
+<p>CGM se presenta <b>en representación de BTG PACTUAL</b>.</p>
+<h3>Particularidades de los activos</h3>
+<p>Sin referencias hasta el momento.</p>`,
+    "1.5":`<h3>Bocas de pago</h3>
+<ul><li><b>Redpagos:</b> servicio HSBC Recaudaciones, cuenta 3201264, con la cédula del cliente.</li>
+<li><b>Transferencia:</b> a la cuenta de HSBC 3201264.</li>
+<li><b>Sucursales del banco:</b> depósito a la cuenta 3201264.</li></ul>`,
+  },
 };
 /* =====================================================================
    4) LOGOS  —  logo de cada empresa (PNG en base64; original en su carpeta)

@@ -94,6 +94,9 @@ Fondo azul marino (#0b1f45), tarjetas #10285a, acento dorado (#d9b66f), texto bl
 Títulos en Libre Baskerville (fallback Georgia), texto en Inter (fallback Segoe UI).
 Logo CGM&A en blanco con "&" gris, incrustado en base64 (original: _plantilla/logo_cgma_blanco.png).
 
+## Manuales cargados desde PDF
+- BTG PACTUAL (original en cobranza/tardia/btgpactual/): 1.3, 1.4, 1.5 en CONTENIDO; 1.1 y 1.2 en el db (colecciones `quien` y `productos`).
+
 ## Pendientes
 - Recibir el listado de empresas por unidad y cargarlo en ESTRUCTURA.
 - Completar el contenido de Mercurius sección por sección (base en el manual original de Cesiones:
