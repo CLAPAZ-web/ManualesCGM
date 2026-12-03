@@ -110,6 +110,10 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,2.75rem
 .herr th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
 .herr .nota{margin:0;font-size:.85rem;color:var(--tenue)}
 @media (max-width:600px){.herr .campos{grid-template-columns:minmax(0,1fr)}}
+.cuerpo .tabla-cuerpo{overflow-x:auto;margin:0 0 14px}
+.cuerpo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cuerpo th,.cuerpo td{padding:9px 12px;border-bottom:1px solid var(--linea);text-align:left}
+.cuerpo th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
 .cuerpo .aviso-sec{border-left:3px solid var(--oro);background:var(--tarjeta2);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
 .asig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:720px}
 .asig .campo{display:flex;flex-direction:column;gap:6px}
@@ -289,6 +293,15 @@ const CONTENIDO = {
 <h3>Particularidades de los activos</h3>
 <p>Sin referencias hasta el momento.</p>`,
     "1.6":`<div data-herramienta="tablaBTG"></div>`,
+    "5.1":`<h3>Comisión de CGM según días de atraso</h3>
+<p>La comisión se suma al monto que figura en el módulo del banco y la paga el cliente.</p>
+<div class="tabla-cuerpo"><table>
+<thead><tr><th>Días de atraso</th><th>Comisión</th><th>Coeficiente</th></tr></thead>
+<tbody><tr><td>Hasta 240 días</td><td>10 % + IVA</td><td>1,138952</td></tr>
+<tr><td>241 a 720 días</td><td>15 % + IVA</td><td>1,22399</td></tr>
+<tr><td>Más de 720 días</td><td>20 % + IVA</td><td>1,322751</td></tr></tbody></table></div>
+<p><b>Monto a cobrar</b> = monto según módulo × coeficiente (redondeado). Ejemplo: $ 40.000 con hasta 240 días de atraso → $ 45.558.</p>
+<p>Para calcularlo, usá la calculadora de <b>1.6 Tablas</b>.</p>`,
     "1.5":`<h3>Bocas de pago</h3>
 <ul><li><b>Redpagos:</b> servicio HSBC Recaudaciones, cuenta 3201264, con la cédula del cliente.</li>
 <li><b>Transferencia:</b> a la cuenta de HSBC 3201264.</li>
