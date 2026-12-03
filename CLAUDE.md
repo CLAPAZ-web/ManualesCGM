@@ -48,19 +48,24 @@ CRÉDITOS DIRECTOS: cabecera verde #007D3A, fondo claro #F4F9F1, acento #006B32,
 En las tarjetas el logo va sobre un recuadro blanco (para que se vean logos oscuros sobre el azul de CGM&A).
 
 ## Índice acordado (glosario base, tomado de Mercurius)
-1 · Manual: 1.1 Quién es {EMPRESA} · 1.2 Productos · 1.3 Montos a cobrar · 1.4 Pautas de gestión ·
-    1.5 Medios de pago · 1.6 Promos vigentes · 1.7 Tablas
+1 · Manual: 1.1 Quién es {EMPRESA} (formulario: Detalles de la empresa) · 1.2 Productos (lista de productos) ·
+    1.3 Montos a cobrar · 1.4 Pautas de gestión · 1.5 Medios de pago · 1.6 Tablas (Promos vigentes se quitó a pedido)
 2 · Pautas de carga: 2.1 Montos (formulario: Capital, Mínima, Máxima, Monto promoción) · 2.2 Segmento, subcartera y etiquetas
     (formulario: Segmento, Subcartera, Etiquetas) · 2.3 Notas (formulario: Notas del documento, Notas de la operación)
 3 · Pautas de asignación y reportería: 3.1 (mismo nombre) es un formulario (ver abajo)
 4 · Pautas administrativas (próximamente a completar)
 5 · Comercial: 5.1 Comisiones · 5.2 Contrato
 
-## Formularios de texto (2.1 Montos, 2.2 Segmento, subcartera y etiquetas, 2.3 Notas)
-Definidos en `FORMS_TEXTO` (clave = tipo = colección del db): `montos` (capital, minima, maxima, promocion) y `clasificacion`
+## Formularios de texto (1.1 Quién es, 2.1 Montos, 2.2 Segmento, subcartera y etiquetas, 2.3 Notas)
+Definidos en `FORMS_TEXTO` (clave = tipo = colección del db): `quien` (detalles), `montos` (capital, minima, maxima, promocion) y `clasificacion`
 (segmento, subcartera, etiquetas) y `notas` (documento, operacion). En PLANTILLA el 4º elemento del ítem indica el tipo. Cuadros de texto libre
 por empresa; se guarda solo al escribir (0,9 s de pausa), al salir del cuadro o al cambiar de sección.
 Doc por id de empresa en la colección del tipo; localStorage `<tipo>_<id>` en la carpeta.
+
+## Productos (1.2)
+Lista libre por empresa: "+ Agregar producto" suma una tarjeta con nombre del producto + explicación; × lo quita.
+Colección `productos` del db, doc por id de empresa `{lista:[{nombre,detalle}]}` (localStorage `productos_<id>`).
+Usa el mismo guardado que los formularios de texto (`TIPOS_TEXTO`, `formProductos`, `montarProductos`).
 
 ## Pautas de asignación (formulario en 3.1)
 Desplegables definidos en `CAMPOS_ASIG` (parte editable 5): Tipo de asignación (Stock/Actualización/Stock y actualización/Sólo ingreso/Stock e ingreso),

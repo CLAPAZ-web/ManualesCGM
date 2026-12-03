@@ -76,13 +76,12 @@ Desde la página no se cargó todavía ninguna ficha adicional.
 
 ### 1 · Manual
 
-- **1.1 Quién es [Empresa]**: Presentación de la empresa y de las carteras que gestiona la unidad.
-- **1.2 Productos**: Tipos de producto que gestiona la empresa y cómo identificarlos en la ficha del cliente.
+- **1.1 Quién es [Empresa]** **[formulario]**: Presentación de la empresa y de las carteras que gestiona la unidad.
+- **1.2 Productos** **[formulario]**: Qué productos se cobran en la empresa y en qué consiste cada uno.
 - **1.3 Montos a cobrar**: Saldo, mínima y máxima: qué monto se le informa al cliente en cada caso.
 - **1.4 Pautas de gestión**: Cómo se negocia según la cartera, la fecha de vencimiento y el tipo de deuda.
 - **1.5 Medios de pago**: Dónde y cómo puede pagar el cliente, y qué código de pago informarle.
-- **1.6 Promos vigentes**: Condiciones de las promociones activas: quitas, cantidad de cuotas y cuota mínima.
-- **1.7 Tablas**: Tablas de refinanciación y cálculo de cuotas.
+- **1.6 Tablas**: Tablas de refinanciación y cálculo de cuotas.
 
 ### 2 · Pautas de carga
 
@@ -160,6 +159,6 @@ Base CGM&A (sin tema propio): fondo `#0b1f45`, tarjeta `#10285a`, tarjeta2 `#163
 ## 9. Notas técnicas del prototipo
 
 - Navegación por la dirección de la página: `#inicio`, `#cobranza`, `#cobranza-tardia`, `#cobranza-tardia-itau` (niveles separados por guion; por eso los id no llevan guiones).
-- Ficha, Montos, Segmento/subcartera/etiquetas, Notas y Pautas de asignación se guardan en una base de datos compartida, un registro por empresa: colección `ficha` (referente[], lider[], equipo[], asesores[]), `montos` (capital, minima, maxima, promocion), `clasificacion` (segmento, subcartera, etiquetas), `notas` (documento, operacion) y `asignacion` (tipo, frecuencia, canal, recibeAct, frecuenciaAct, reporteria[]).
+- Ficha, Quién es, Productos, Montos, Segmento/subcartera/etiquetas, Notas y Pautas de asignación se guardan en una base de datos compartida, un registro por empresa: colección `ficha` (referente[], lider[], equipo[], asesores[]), `quien` (detalles), `productos` (lista[]: nombre, detalle), `montos` (capital, minima, maxima, promocion), `clasificacion` (segmento, subcartera, etiquetas), `notas` (documento, operacion) y `asignacion` (tipo, frecuencia, canal, recibeAct, frecuenciaAct, reporteria[]).
 - Los valores de la ficha definidos en el prototipo funcionan como valores iniciales; lo cargado desde la página los reemplaza.
 - Las empresas sin `tema` usan los colores de CGM&A; las que tienen logo lo muestran como título de su página.
