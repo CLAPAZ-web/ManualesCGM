@@ -614,9 +614,10 @@ const HERRAMIENTAS={
   /* BTG PACTUAL (ex HSBC): planilla US_TABLA_CONVENIO_HSBC.xlsx (original en cobranza/tardia/btgpactual/) */
   tablaBTG(box){
     const TRAMOS=[["hasta240","Hasta 240 días","10% + IVA",1.138952],["241a720","241 a 720 días","15% + IVA",1.22399],["mas720","Más de 720 días","20% + IVA",1.322751]];
-    const TNA=0.09, IVA=0.22, SEGURO=0.00504, PLAZOS=[3,6,9,12,15,18,21,24,27,30,33,36];
-    const r=TNA*(1+IVA)/12+SEGURO/12;
-    const cuota=(m,n)=>m*r/(1-Math.pow(1+r,-n));
+    const PLAZOS=[3,6,9,12,15,18,21,24,27,30,33,36];
+    const num=s=>parseFloat(String(s||"").trim().replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));
+    /* T.E.A. → tasa mensual equivalente: (1+TEA)^(1/12)-1 */
+    const cuota=(m,n,r)=>r>0?m*r/(1-Math.pow(1+r,-n)):m/n;
     const fmt=n=>"$ "+Math.round(n).toLocaleString("es-UY");
     box.innerHTML=`<div class="herr">
       <div class="paso"><h3>1 · Monto a cobrar</h3>
@@ -628,21 +629,28 @@ const HERRAMIENTAS={
         <div class="resultado"><span>Monto a cobrar (cancela con):</span><b id="hCobrar">—</b><span id="hCoef"></span></div>
       </div>
       <div class="paso"><h3>2 · Tabla de refinanciación (convenio)</h3>
-        <p class="ayuda">Cuota de referencia sobre el monto a cobrar, hasta 36 cuotas.</p>
+        <p class="ayuda">Cuota de referencia sobre el monto a cobrar, hasta 36 cuotas, con la tasa que indique el módulo del banco.</p>
+        <div class="campos" style="margin-bottom:12px">
+          <label>T.E.A. según módulo (%)<input id="hTea" type="text" inputmode="decimal" placeholder="Ej. 45" autocomplete="off"></label>
+          <div class="resultado" style="margin:0;align-self:end"><span id="hMensual"></span></div>
+        </div>
         <div class="tabla-refi"><table><thead><tr><th>Cuotas</th><th>Valor de la cuota</th><th>Total a pagar</th></tr></thead><tbody id="hTabla"></tbody></table></div>
       </div>
-      <p class="nota">Cálculo de la planilla del banco: T.N.A. 9 % + IVA 22 % y seguro anual 0,504 %. La cuota es de referencia; al ingresar el convenio en el sistema del banco puede haber pequeñas diferencias.</p>
+      <p class="nota">La cuota se calcula con la T.E.A. ingresada (tasa mensual equivalente, cuotas fijas). Es de referencia: al ingresar el convenio en el sistema del banco puede haber pequeñas diferencias.</p>
     </div>`;
     const calc=()=>{
-      const m=parseFloat(($("hMonto").value||"").replace(/\./g,"").replace(",","."));
+      const m=num($("hMonto").value), tea=num($("hTea").value);
+      const r=tea>=0?Math.pow(1+tea/100,1/12)-1:NaN;
+      $("hMensual").textContent=tea>=0?"Tasa mensual equivalente: "+(r*100).toLocaleString("es-UY",{maximumFractionDigits:3})+" %":"";
       const t=TRAMOS.find(x=>x[0]===$("hTramo").value);
       $("hCoef").textContent="Coeficiente "+t[3].toLocaleString("es-UY",{maximumFractionDigits:6});
       if(!(m>0)){ $("hCobrar").textContent="—"; $("hTabla").innerHTML=`<tr><td colspan="3" style="text-align:left;color:var(--suave)">Ingresá el monto según módulo para ver la tabla.</td></tr>`; return; }
       const cobrar=Math.round(+(m*t[3]).toFixed(6));
       $("hCobrar").textContent=fmt(cobrar);
-      $("hTabla").innerHTML=PLAZOS.map(n=>{ const c=cuota(cobrar,n); return `<tr><td>${n}</td><td>${fmt(c)}</td><td>${fmt(c*n)}</td></tr>`; }).join("");
+      if(!(tea>=0)){ $("hTabla").innerHTML=`<tr><td colspan="3" style="text-align:left;color:var(--suave)">Ingresá la T.E.A. que indica el módulo para ver la tabla.</td></tr>`; return; }
+      $("hTabla").innerHTML=PLAZOS.map(n=>{ const c=cuota(cobrar,n,r); return `<tr><td>${n}</td><td>${fmt(c)}</td><td>${fmt(c*n)}</td></tr>`; }).join("");
     };
-    $("hMonto").oninput=calc; $("hTramo").onchange=calc; calc();
+    $("hMonto").oninput=calc; $("hTea").oninput=calc; $("hTramo").onchange=calc; calc();
   },
 };
 let temaActual=null;
