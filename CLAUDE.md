@@ -96,6 +96,9 @@ Logo CGM&A en blanco con "&" gris, incrustado en base64 (original: _plantilla/lo
 
 ## Manuales cargados desde PDF
 - BTG PACTUAL (original en cobranza/tardia/btgpactual/): 1.3, 1.4, 1.5 en CONTENIDO; 1.1 y 1.2 en el db (colecciones `quien` y `productos`).
+  1.6 Tablas: calculadora `HERRAMIENTAS.tablaBTG` (de US_TABLA_CONVENIO_HSBC.xlsx): monto según módulo × coeficiente por tramo
+  (hasta 240 días 1,138952 · 241-720 1,22399 · +720 1,322751) y tabla de cuotas 3 a 36 (T.N.A. 9 % + IVA 22 %, seguro anual 0,504 %).
+  Las herramientas se insertan en CONTENIDO con `<div data-herramienta="nombre"></div>`.
 
 ## Pendientes
 - Recibir el listado de empresas por unidad y cargarlo en ESTRUCTURA.

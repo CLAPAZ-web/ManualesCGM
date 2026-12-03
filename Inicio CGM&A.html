@@ -92,6 +92,24 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,2.75rem
 .cuerpo ul{margin:0 0 14px;padding-left:22px}
 .cuerpo li{margin:6px 0}
 .cuerpo li ul{margin:6px 0 0}
+.herr{display:grid;gap:20px;max-width:760px}
+.herr .paso{background:var(--tarjeta2);border:1px solid var(--linea);border-radius:10px;padding:16px 18px}
+.herr .paso h3{margin:0 0 4px}
+.herr .paso p.ayuda{margin:0 0 12px;color:var(--suave);font-size:.9rem}
+.herr .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.herr label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--suave)}
+.herr input,.herr select{font:inherit;font-size:1rem;color:var(--texto);background:var(--tarjeta);border:1px solid var(--linea);border-radius:8px;padding:9px 11px;min-width:0}
+.herr input:focus-visible,.herr select:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.herr .resultado{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.herr .resultado b{font-family:var(--display);font-size:1.6rem;color:var(--oro);font-variant-numeric:tabular-nums}
+.herr .resultado span{color:var(--suave);font-size:.9rem}
+.herr .tabla-refi{overflow-x:auto}
+.herr table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.herr th,.herr td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:right}
+.herr th:first-child,.herr td:first-child{text-align:left}
+.herr th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.herr .nota{margin:0;font-size:.85rem;color:var(--tenue)}
+@media (max-width:600px){.herr .campos{grid-template-columns:minmax(0,1fr)}}
 .cuerpo .aviso-sec{border-left:3px solid var(--oro);background:var(--tarjeta2);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
 .asig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:720px}
 .asig .campo{display:flex;flex-direction:column;gap:6px}
@@ -270,6 +288,7 @@ const CONTENIDO = {
 <p>CGM se presenta <b>en representación de BTG PACTUAL</b>.</p>
 <h3>Particularidades de los activos</h3>
 <p>Sin referencias hasta el momento.</p>`,
+    "1.6":`<div data-herramienta="tablaBTG"></div>`,
     "1.5":`<h3>Bocas de pago</h3>
 <ul><li><b>Redpagos:</b> servicio HSBC Recaudaciones, cuenta 3201264, con la cédula del cliente.</li>
 <li><b>Transferencia:</b> a la cuenta de HSBC 3201264.</li>
@@ -590,6 +609,42 @@ function repintarTextos(conservar=true){
   box.outerHTML=formTextos(box.dataset.tipo,empresaActual); montarTextos(empresaActual);
   if(conservar&&est) $("textosEstado").textContent=est;
 }
+/* Herramientas interactivas dentro de CONTENIDO: <div data-herramienta="nombre"></div> */
+const HERRAMIENTAS={
+  /* BTG PACTUAL (ex HSBC): planilla US_TABLA_CONVENIO_HSBC.xlsx (original en cobranza/tardia/btgpactual/) */
+  tablaBTG(box){
+    const TRAMOS=[["hasta240","Hasta 240 días","10% + IVA",1.138952],["241a720","241 a 720 días","15% + IVA",1.22399],["mas720","Más de 720 días","20% + IVA",1.322751]];
+    const TNA=0.09, IVA=0.22, SEGURO=0.00504, PLAZOS=[3,6,9,12,15,18,21,24,27,30,33,36];
+    const r=TNA*(1+IVA)/12+SEGURO/12;
+    const cuota=(m,n)=>m*r/(1-Math.pow(1+r,-n));
+    const fmt=n=>"$ "+Math.round(n).toLocaleString("es-UY");
+    box.innerHTML=`<div class="herr">
+      <div class="paso"><h3>1 · Monto a cobrar</h3>
+        <p class="ayuda">Monto que figura en el módulo del banco, más la comisión de CGM según los días de atraso.</p>
+        <div class="campos">
+          <label>Monto según módulo<input id="hMonto" type="text" inputmode="decimal" placeholder="Ej. 40000" autocomplete="off"></label>
+          <label>Días de atraso<select id="hTramo">${TRAMOS.map(([k,l,c])=>`<option value="${k}">${l} (comisión ${c})</option>`).join("")}</select></label>
+        </div>
+        <div class="resultado"><span>Monto a cobrar (cancela con):</span><b id="hCobrar">—</b><span id="hCoef"></span></div>
+      </div>
+      <div class="paso"><h3>2 · Tabla de refinanciación (convenio)</h3>
+        <p class="ayuda">Cuota de referencia sobre el monto a cobrar, hasta 36 cuotas.</p>
+        <div class="tabla-refi"><table><thead><tr><th>Cuotas</th><th>Valor de la cuota</th><th>Total a pagar</th></tr></thead><tbody id="hTabla"></tbody></table></div>
+      </div>
+      <p class="nota">Cálculo de la planilla del banco: T.N.A. 9 % + IVA 22 % y seguro anual 0,504 %. La cuota es de referencia; al ingresar el convenio en el sistema del banco puede haber pequeñas diferencias.</p>
+    </div>`;
+    const calc=()=>{
+      const m=parseFloat(($("hMonto").value||"").replace(/\./g,"").replace(",","."));
+      const t=TRAMOS.find(x=>x[0]===$("hTramo").value);
+      $("hCoef").textContent="Coeficiente "+t[3].toLocaleString("es-UY",{maximumFractionDigits:6});
+      if(!(m>0)){ $("hCobrar").textContent="—"; $("hTabla").innerHTML=`<tr><td colspan="3" style="text-align:left;color:var(--suave)">Ingresá el monto según módulo para ver la tabla.</td></tr>`; return; }
+      const cobrar=Math.round(+(m*t[3]).toFixed(6));
+      $("hCobrar").textContent=fmt(cobrar);
+      $("hTabla").innerHTML=PLAZOS.map(n=>{ const c=cuota(cobrar,n); return `<tr><td>${n}</td><td>${fmt(c)}</td><td>${fmt(c*n)}</td></tr>`; }).join("");
+    };
+    $("hMonto").oninput=calc; $("hTramo").onchange=calc; calc();
+  },
+};
 let temaActual=null;
 function aplicarTema(t){
   const r=document.documentElement.style;
@@ -609,6 +664,7 @@ function render(){
   $("app").innerHTML= e?vistaEmpresa(a,u,e): u?vistaUnidad(a,u): a?vistaArea(a): vistaInicio();
   const ab=$("abrir"); if(ab) ab.onclick=()=>abrirManual(e);
   empresaActual=e||null; unidadActual=u||null; if($("asig")) montarAsig(e); if($("textos")) montarTextos(e); if($("ficha")) montarFicha(u,e);
+  document.querySelectorAll("[data-herramienta]").forEach(el=>{ const h=HERRAMIENTAS[el.dataset.herramienta]; if(h) h(el); });
   document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{ if(!b.dataset.sec)return; seccionActual=b.dataset.sec; render();
     if(innerWidth<=900) document.querySelector(".seccion").scrollIntoView({behavior:"smooth",block:"start"}); });
 }
